@@ -201,6 +201,26 @@ body::before {
     margin-top: 10px;
 }
 
+.love-counter b {
+    font-family: "Cairo", sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: #fff6fa;
+    font-variant-numeric: tabular-nums;
+    padding: 0 2px;
+    text-shadow: 0 0 18px rgba(240, 160, 200, .55);
+}
+
+.love-counter-sub {
+    font-family: "Cairo", sans-serif;
+    font-size: 12px;
+    letter-spacing: .5px;
+    color: #d9b3c6;
+    margin-top: 6px;
+}
+
+.love-counter-sub span { font-variant-numeric: tabular-nums; }
+
 .sky-message {
     font-family: "Aref Ruqaa", serif;
 
@@ -1277,7 +1297,11 @@ body::before { content: none; }
 @media (max-width: 600px) {
     .block { padding: 80px 6px 56px; }
     .nav a { padding: 6px 9px; font-size: 12px; }
-    .count-grid div { min-width: 58px; }
+    .count-grid { gap: 6px; }
+    .count-grid div { min-width: 52px; padding: 8px 4px; }
+    .count-grid b { font-size: 21px; }
+    .love-counter { font-size: 17px; }
+    .love-counter b { font-size: 21px; }
     .gallery { column-gap: 8px; }
     .shot { margin-bottom: 8px; padding: 4px; }
     .love-note p { font-size: 19px; }
