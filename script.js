@@ -28,23 +28,65 @@ function openLetter() {
 }
 
 /* العداد من بداية الحكاية */
+function addMonths(date, n) {
+    var target = new Date(date.getFullYear(), date.getMonth() + n, 1);
+    var lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+    target.setDate(Math.min(date.getDate(), lastDay));
+    target.setHours(date.getHours(), date.getMinutes(), date.getSeconds(), 0);
+    return target;
+}
+
+function monthsBetween(start, now) {
+    var months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+    if (months < 0) { months = 0; }
+    while (months > 0 && addMonths(start, months) > now) { months--; }
+    return months;
+}
+
+function monthsWord(n) {
+    if (n === 1) { return "شهر"; }
+    if (n === 2) { return "شهرين"; }
+    if (n >= 3 && n <= 10) { return "شهور"; }
+    return "شهر";
+}
+
+function daysWord(n) {
+    if (n === 1) { return "يوم"; }
+    if (n === 2) { return "يومين"; }
+    if (n >= 3 && n <= 10) { return "أيام"; }
+    return "يوم";
+}
+
 function updateCounter() {
     var startDate = new Date("2026-05-30T00:00:00");
-    var difference = new Date() - startDate;
+    var now = new Date();
+    var difference = now - startDate;
 
     if (difference < 0) {
         return;
     }
 
     var seconds = Math.floor(difference / 1000);
-    var days = Math.floor(seconds / 86400);
+    var totalDays = Math.floor(seconds / 86400);
+    var months = monthsBetween(startDate, now);
+    var restDays = Math.floor((now - addMonths(startDate, months)) / 86400000);
     var set = function (id, v) {
         var el = document.getElementById(id);
         if (el) { el.textContent = v; }
     };
 
-    set("days-count", days);
-    set("c-d", days);
+    var monthsPart = document.getElementById("months-part");
+    if (monthsPart) { monthsPart.style.display = months > 0 ? "" : "none"; }
+    if (months > 0) {
+        set("months-count", months);
+        set("months-word", monthsWord(months));
+    }
+    set("days-count", restDays);
+    set("days-word", daysWord(restDays));
+    set("total-days", totalDays);
+
+    set("c-mo", months);
+    set("c-d", restDays);
     set("c-h", Math.floor(seconds / 3600) % 24);
     set("c-m", Math.floor(seconds / 60) % 60);
     set("c-s", seconds % 60);
