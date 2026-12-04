@@ -536,13 +536,36 @@ renderJournal(); renderFlying(); renderAnswers();
 /* ===== عداد الفرح ===== غيّر التاريخ هنا: */
 var WEDDING_DATE = "2027-10-29T00:00:00";
 (function () {
-    var ids = ["w-d", "w-h", "w-m", "w-s"], els = ids.map(function (i) { return document.getElementById(i); });
-    if (!els[0]) return;
+    var anchor = document.getElementById("w-d");
+    if (!anchor) return;
+    var wed = new Date(WEDDING_DATE);
+    function put(id, v) {
+        var el = document.getElementById(id);
+        if (el) { el.textContent = v; }
+    }
     function tick() {
-        var diff = new Date(WEDDING_DATE) - new Date();
-        if (diff < 0) diff = 0;
-        var d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24, m = Math.floor(diff / 60000) % 60, s = Math.floor(diff / 1000) % 60;
-        els[0].textContent = d; els[1].textContent = h; els[2].textContent = m; els[3].textContent = s;
+        var now = new Date();
+        var diff = wed - now;
+        if (diff < 0) { diff = 0; }
+        var totalDays = Math.floor(diff / 86400000);
+        var months = now < wed ? monthsBetween(now, wed) : 0;
+        var restDays = months > 0 ? Math.floor((wed - addMonths(now, months)) / 86400000) : totalDays;
+
+        var part = document.getElementById("w-months-part");
+        if (part) { part.style.display = months > 0 ? "" : "none"; }
+        if (months > 0) {
+            put("w-mo", months);
+            put("w-mo-w", monthsWord(months));
+            put("w-mo-c", months);
+        }
+        put("w-days", restDays);
+        put("w-days-w", daysWord(restDays));
+        put("w-total", totalDays);
+
+        put("w-d", restDays);
+        put("w-h", Math.floor(diff / 3600000) % 24);
+        put("w-m", Math.floor(diff / 60000) % 60);
+        put("w-s", Math.floor(diff / 1000) % 60);
     }
     tick(); setInterval(tick, 1000);
 })();
