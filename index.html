@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Marhey:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <div class="sky"></div>
@@ -28,9 +28,10 @@
 <div class="sky-message">رَفيقٌ تُصبحُ كلُّ الأشياءِ بجوارهِ<br>آمنةً ومطمئنّةً... حتّى قلبي. ❤️</div>
 <p class="intro">مكان صغير جمع حكايتنا... صورنا، ذكرياتنا، ضحكتنا، وكل لحظة حلوة لسه بتكبر معانا.</p>
 <div class="counter" id="counter">
-<div class="love-counter"><span id="days-count">0</span> يوم من أول حكايتنا 🤍</div>
+<div class="love-counter"><span id="months-part"><b id="months-count">0</b> <span id="months-word">شهور</span> و </span><b id="days-count">0</b> <span id="days-word">أيام</span> من أول حكايتنا 🤍</div>
+<div class="love-counter-sub" id="total-days-line">يعني <span id="total-days">0</span> يوم كاملين مع بعض</div>
 <div class="count-grid">
-<div><b id="c-d">0</b><small>يوم</small></div><div><b id="c-h">0</b><small>ساعة</small></div><div><b id="c-m">0</b><small>دقيقة</small></div><div><b id="c-s">0</b><small>ثانية</small></div>
+<div><b id="c-mo">0</b><small>شهر</small></div><div><b id="c-d">0</b><small>يوم</small></div><div><b id="c-h">0</b><small>ساعة</small></div><div><b id="c-m">0</b><small>دقيقة</small></div><div><b id="c-s">0</b><small>ثانية</small></div>
 </div></div>
 <button class="start-btn" onclick="scrollToSection('story')">ابدأ الحكاية ✨</button>
 <div class="scroll-hint" aria-hidden="true">⌄</div>
@@ -439,6 +440,6 @@
 <div class="quiz" id="quiz" aria-live="polite"><button type="button" class="quiz-x" id="quiz-x" aria-label="إغلاق">✕</button>
 <svg class="quiz-sticker" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="40" fill="#ffd54a" stroke="#e0a800" stroke-width="3"/><path d="M26 42 Q34 32 42 42" stroke="#5a3b00" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M58 42 Q66 32 74 42" stroke="#5a3b00" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 58 Q50 92 72 58 Z" fill="#7a1f2b" stroke="#5a3b00" stroke-width="3" stroke-linejoin="round"/><path d="M36 66 Q50 78 64 66 Q50 72 36 66Z" fill="#ff8aa5"/><circle cx="24" cy="56" r="6" fill="#ff9aa8" opacity=".7"/><circle cx="76" cy="56" r="6" fill="#ff9aa8" opacity=".7"/><path d="M18 40 q-4 8 0 14" stroke="#5ec7ff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 40 q4 8 0 14" stroke="#5ec7ff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
 <div id="quiz-body"></div></div>
-<script src="script.js?v=14"></script>
+<script src="script.js?v=15"></script>
 </body>
 </html>
