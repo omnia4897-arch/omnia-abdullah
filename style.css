@@ -1483,9 +1483,37 @@ body::before { content: none; }
 
 #story .journal-add { display: block; margin: 8px auto 18px; }
 #wedding { background: radial-gradient(120% 70% at 50% 0%, rgba(255,215,140,.30), transparent 70%), linear-gradient(#150e08, #1d0d17); }
-.wed-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 380px; margin: 26px auto 14px; padding: 0 10px; }
-.wed-grid div { padding: 16px 4px; border-radius: 18px; background: linear-gradient(160deg, rgba(255,215,140,.18), rgba(255,120,170,.14)); border: 1px solid rgba(255,220,170,.4); box-shadow: 0 0 24px rgba(255,200,120,.18); }
-.wed-grid b { display: block; font-size: 30px; font-family: "Cairo", sans-serif; color: #ffe2a8; direction: ltr; }
+.wed-months {
+    font-family: "Amiri", serif;
+    color: #ffe9c9;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+.wed-months b {
+    font-family: "Cairo", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff6e0;
+    font-variant-numeric: tabular-nums;
+    padding: 0 2px;
+    text-shadow: 0 0 18px rgba(255, 200, 120, .55);
+}
+
+.wed-months-sub {
+    font-family: "Cairo", sans-serif;
+    font-size: 12px;
+    letter-spacing: .5px;
+    color: #ffd9b0;
+    opacity: .85;
+    margin-top: 6px;
+}
+
+.wed-months-sub span { font-variant-numeric: tabular-nums; }
+
+.wed-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 460px; margin: 16px auto 14px; padding: 0 10px; }
+.wed-grid div { padding: 14px 3px; border-radius: 18px; background: linear-gradient(160deg, rgba(255,215,140,.18), rgba(255,120,170,.14)); border: 1px solid rgba(255,220,170,.4); box-shadow: 0 0 24px rgba(255,200,120,.18); }
+.wed-grid b { display: block; font-size: 26px; font-family: "Cairo", sans-serif; color: #ffe2a8; direction: ltr; }
 .wed-grid small { font-size: 13px; opacity: .85; }
 .wed-date { direction: ltr; unicode-bidi: isolate; margin-top: 8px; font-family: "Amiri", serif; letter-spacing: 2px; color: #ffd9e6; opacity: .9; }
 .milestone.soon { opacity: 1 !important; transform: none !important; }
@@ -1493,3 +1521,13 @@ body::before { content: none; }
 .media-add { display: block; margin: 6px auto 4px; }
 .media-msg { text-align: center; margin-bottom: 10px; }
 .vcard iframe { width: 100%; height: 340px; border: 0; border-radius: 16px; background: #000; display: block; }
+
+/* عداد الفرح على الموبايل */
+@media (max-width: 600px) {
+    .wed-grid { gap: 5px; padding: 0 4px; }
+    .wed-grid div { padding: 11px 2px; }
+    .wed-grid b { font-size: 20px; }
+    .wed-grid small { font-size: 11px; }
+    .wed-months { font-size: 17px; }
+    .wed-months b { font-size: 21px; }
+}
